@@ -1,64 +1,87 @@
 # Manus Smart Drafts Framework
 
-Un framework de código abierto para convertir a **Manus** en tu asistente ejecutivo de correo definitivo. Lee tu bandeja de entrada, consulta tu base de conocimiento personal (Knowledge Base), imita tu tono de voz exacto y te prepara borradores perfectos listos para enviar.
+An open-source framework to turn **Manus** into your personal email executive assistant. It reads your inbox, consults your personal Knowledge Base, mirrors your exact writing voice, and prepares perfect drafts — ready to send with a single click.
 
-> **Zero-Send Architecture:** Este framework está diseñado bajo un modelo de seguridad estricto. El agente **nunca** enviará un correo automáticamente. Siempre generará una tarjeta nativa (Two-Step Card) para que tú revises el borrador y pulses "Send" o "Save to drafts".
-
-## Características Principales
-
-- 🧠 **4-Layer Intelligence:** Busca respuestas primero en tus reglas de negocio (Layer 0), luego en el hilo del correo/Drive (Layer 1) y finalmente en la web (Layer 2).
-- 🗣️ **Personal Voice Engine:** Una plantilla detallada para que Manus aprenda tus saludos, firmas, muletillas y "anti-vocabulario" (palabras que odias usar).
-- 🛡️ **Seguridad Two-Step Card:** Entregas limpias. Primero un resumen/fuentes, luego la tarjeta nativa de Gmail para actuar.
-- 📅 **Integración con Calendar:** Revisa tu disponibilidad y propone huecos automáticamente si te piden una reunión.
-- 🏷️ **Auto-Etiquetado:** Mantiene tu bandeja limpia etiquetando lo que ya ha procesado.
+> **Zero-Send Architecture:** This framework operates under a strict security model. The agent will **never** send an email automatically. It always generates a native Two-Step Card for you to review the draft and press "Send" or "Save to drafts" yourself.
 
 ---
 
-## 🛠️ Guía de Instalación (Cómo montarlo en tu Manus)
+## Key Features
 
-Sigue estos pasos para instalar tu propio Smart Drafts en un proyecto de Manus.
-
-### Paso 1: Crear el Proyecto en Manus
-1. Ve a Manus y crea un nuevo Proyecto (ej. "Mi Smart Drafts").
-2. Abre el archivo `PROJECT_INSTRUCTIONS.md` de este repositorio.
-3. Copia el texto y pégalo en la sección **Project instructions** de la configuración de tu proyecto en Manus.
-
-### Paso 2: Configurar los Conectores (MCPs)
-Para que el agente pueda leer y preparar borradores, necesita acceso a tus herramientas.
-1. En Manus, asegúrate de tener activado el conector **Gmail**.
-2. Asegúrate de tener activado el conector **Google Calendar** (para que pueda proponer reuniones).
-3. *(Opcional)* Activa **Google Drive** si quieres que busque documentos o PDFs para adjuntar.
-
-### Paso 3: Instalar los Skills
-Los Skills son el "cerebro" operativo del agente.
-1. Pídele a Manus en el chat: *"Quiero crear dos skills nuevos basados en unos archivos que te voy a pasar."*
-2. Sube el archivo `/skills/gmail-smart-drafts/SKILL.md` y dile que lo guarde como el skill `gmail-smart-drafts`.
-3. Sube el archivo `/skills/my-personal-voice/SKILL.md`. **¡IMPORTANTE!** Antes de subirlo, ábrelo en tu ordenador y rellena todos los corchetes `[...]` con tu propio estilo, saludos y frases típicas. Dile a Manus que lo guarde como el skill `my-personal-voice`.
-
-### Paso 4: Subir tu Base de Conocimiento (Project Files)
-Para que Manus sepa qué vender, cómo cualificar leads o cómo responder FAQs, necesita contexto.
-1. Ve a la carpeta `/project-files/` de este repositorio.
-2. Abre `CONTEXTO_NEGOCIO.md` y `REGLAS_OPERATIVAS.md`, y rellénalos con la información de tu empresa.
-3. Sube estos archivos a la sección **Project Files** de tu proyecto en Manus.
+- 🧠 **4-Layer Intelligence** — Searches for answers first in your business rules (Layer 0), then in the email thread and Google Drive (Layer 1), and finally on the web (Layer 2).
+- 🗣️ **Personal Voice Engine** — A detailed template for Manus to learn your greetings, sign-offs, signature phrases, and anti-vocabulary (words you never want to use).
+- 🛡️ **Two-Step Card Safety** — Clean deliveries. First a one-liner with context/sources, then the native Gmail card to act on.
+- 📅 **Calendar Integration** — Automatically checks your availability and proposes meeting slots when someone requests a call.
+- 🏷️ **Auto-Labeling** — Keeps your inbox clean by tagging every email the agent has already processed.
+- 📎 **Auto-Attach** — Proactively finds and attaches PDFs, teasers, or CVs from Google Drive when the context calls for it.
 
 ---
 
-## 🚀 Cómo usarlo
+## Installation Guide (How to set it up in your Manus)
 
-Una vez configurado, simplemente abre tu proyecto "Mi Smart Drafts" en Manus y dile:
+Follow these steps to install your own Smart Drafts in a Manus project.
 
-> *"Revisa mi bandeja de entrada y prepárame los borradores pendientes."*
+### Step 1 — Create the Project in Manus
+1. Go to Manus and create a new Project (e.g. "My Smart Drafts").
+2. Open the `PROJECT_INSTRUCTIONS.md` file from this repository.
+3. Copy the text and paste it into the **Project instructions** field in your Manus project settings.
 
-**Lo que hará Manus:**
-1. Leerá tus correos no leídos.
-2. Los ordenará por prioridad (1 al 10).
-3. Te preguntará por cuál empezar.
-4. Leerá tu contexto de negocio y tu voz personal.
-5. Te presentará el borrador en una tarjeta nativa lista para enviar.
+### Step 2 — Configure the Connectors (MCPs)
+For the agent to read your inbox and prepare drafts, it needs access to your tools.
+1. In Manus, make sure the **Gmail** connector is enabled.
+2. Make sure the **Google Calendar** connector is enabled (so it can propose meeting slots).
+3. *(Optional)* Enable **Google Drive** if you want the agent to search for documents or PDFs to attach.
+
+### Step 3 — Install the Skills
+Skills are the operational brain of the agent.
+1. Ask Manus in the chat: *"I want to create two new skills based on some files I'll share with you."*
+2. Upload `/skills/gmail-smart-drafts/SKILL.md` and tell Manus to save it as the `gmail-smart-drafts` skill.
+3. Upload `/skills/my-personal-voice/SKILL.md`. **IMPORTANT:** Before uploading, open it and fill in all the `[...]` placeholders with your own style, greetings, and signature phrases. Tell Manus to save it as the `my-personal-voice` skill.
+
+### Step 4 — Upload your Knowledge Base (Project Files)
+For Manus to know what you sell, how you qualify leads, or how to answer FAQs, it needs context.
+1. Go to the `/project-files/` folder in this repository.
+2. Open `CONTEXTO_NEGOCIO.md` and `REGLAS_OPERATIVAS.md` and fill them in with your business information.
+3. Upload these files to the **Project Files** section of your Manus project.
 
 ---
 
-## 🤝 Contribuir
-Si mejoras el orquestador o creas nuevas plantillas de contexto (ej. plantillas específicas para Abogados, Inversores, Ventas), ¡abre un Pull Request!
+## How to Use It
 
-*Basado en la arquitectura original de Samuel Martínez Ballesteros.*
+Once configured, simply open your "My Smart Drafts" project in Manus and say:
+
+> *"Check my inbox and prepare the pending drafts."*
+
+**What Manus will do:**
+1. Read your unread emails.
+2. Score and rank them by priority (1 to 10).
+3. Ask you which one to process first.
+4. Read your business context and personal voice.
+5. Present the draft in a native Gmail card, ready to send.
+
+---
+
+## Repository Structure
+
+```
+manus-smart-drafts/
+├── skills/
+│   ├── gmail-smart-drafts/
+│   │   └── SKILL.md          # The orchestrator: triage, research, drafting, delivery
+│   └── my-personal-voice/
+│       └── SKILL.md          # Your personal voice template (fill in the placeholders)
+├── project-files/
+│   ├── CONTEXTO_NEGOCIO.md   # Business context template (Layer 0 KB)
+│   └── REGLAS_OPERATIVAS.md  # Operational rules & qualification criteria (Layer 0 KB)
+├── PROJECT_INSTRUCTIONS.md   # Ready-to-paste Manus project prompt
+└── README.md                 # This file
+```
+
+> **Note:** The `project-files/` templates are provided in Spanish as they are designed to be filled in by the user with their own business context. The framework itself is language-agnostic — the agent will draft emails in whatever language the incoming email uses.
+
+---
+
+## Contributing
+If you improve the orchestrator or create new context templates (e.g. templates for Lawyers, Investors, Sales teams), feel free to open a Pull Request.
+
+*Original architecture by Samuel Martínez Ballesteros.*
